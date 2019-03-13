@@ -21,7 +21,7 @@ Lowercase, with underscores to separate words and terminated in '.sh' (optional 
 Example:
 ```bash
 #!/usr/bin/env bash
-# Copyright (C) 2018 Intel Corporation
+# Copyright (C) 2019 Intel Corporation
 # SPDX-License-Identifier: Apache-2.0
 ```
 
