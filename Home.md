@@ -1,43 +1,12 @@
 # Clear Linux\* Distro Factory
 
-Prerequisite: 
-You have an understanding of Clear Linux and using the mixing process to create your own Clear Linux based distribution (distro) that integrates custom software and content. More information can be found on [How to Clear](https://github.com/clearlinux/how-to-clear).
+The `clr-distro-factory` project provides a `Release Workflow` implementation. The `Release Workflow` is the last phase in architecting the life-cycle of a Clear Linux* OS derivative.
 
-A Downstream Clear is a Clear Linux based distribution, in other words: an independent OS, that follows the Clear Linux architecture and can optionally reuse Clear Linux content as part of its releases.
+The `Release Workflow` is intended to be driven by any CI/CD solution should do since reliance on Jenkins is kept at minimum (one can even run it manually from a bash terminal).
 
-Sustaining your custom Clear Linux based distro after it has been built and acting as an Operating System Vendor (OSV) can be a significant commitment. There are pieces of infrastructure that can be deployed as part of a system to help automate the life-cycle of your Clear Linux based distro.
+## Prerequisite
 
-The **clr-distro-factory** is a set of tools intended to automate part of this life-cycle. To better understand what those tools are and how to use it, let's first understand what it takes to run a minimal 'DevOps' for a Clear Linux-based distro.
-
-# The Big Picture
-Developing and Maintaining a Clear Linux based OS
-
-The complete process required to sustain a Clear Linux-based distro can be divided in two major workflows, each one with its own challenges and life-cycle: Content Workflow and (Distro) Release Workflow.
-
-There are multiple ways to execute upon the goals of each workflow. Teams maintaining Clear Linux based distros can pick whichever tools they see fit to achieve those goals. The amount of content being managed and intended usage of the final distribution are the main drivers on deciding which tools to pick for each job. So let's first understand what those workflows aim to achieve and then discuss on how to implement one possible solution.
-
-## Content Workflow
-The Content workflow is composed of all the processes and methodologies that are used to handle the content of the distribution, which goes from detecting a new release from a software project all the way to have it built in the form of an RPM package file. Clear Linux uses RPM files as an intermediary artifact to track software dependencies, therefore, those artifacts will serve as one of the inputs for the next step of the process. 
-
-## Distro Release Workflow
-The `Distro Release Workflow`, `Release Workflow` for short, is the set of processes and methodologies used to gather a given set of content in the form of RPMs, transform it into a form that is suitable for 'swupd' to consume once hosted on a web server, allowing that deployed instances of your distro (clients) connect to your web server and update their OS. The `Release Workflow` is also responsible for the generation of metadata about each release, allowing clients to know what is inside a given release among other uses. Still in its scope, is the creation of images based on your latest release to allow for the installation and usage of your distro.
-
-# Workflow Implementation: One Solution
-One possible solution that fulfill `The Big Picture` requirements is the following:
-
-## Infrastructure Overview
-
-![Infra](https://github.com/clearlinux/clr-distro-factory/wiki/images/DistroFactory-Infra.png)
-
-## Content Workflow
-![Content](https://github.com/clearlinux/clr-distro-factory/wiki/images/DistroFactory-ContentWorkflow.png)
-
-## Release Workflow
-![Release](https://github.com/clearlinux/clr-distro-factory/wiki/images/DistroFactory-ReleaseWorkflow.png)
-
-# clr-distro-factory
-
-The `clr-distro-factory` project provides the `Release Workflow` implementation for the solution proposed above. It is intended to be driven by Jenkins but that is a soft requirement, any CI/CD solution should do since reliance on Jenkins is kept at minimum (one can even run it manually from a bash shell).
+[Architect the life-cycle of a Clear Linux* OS derivative](https://clearlinux.org/documentation/clear-linux/guides/maintenance/architect-lifecycle)
 
 ## Code Organization
 The code is organized as the following:
