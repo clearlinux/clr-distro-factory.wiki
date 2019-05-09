@@ -5,6 +5,7 @@ The `Release` pipeline is responsible for creating a new version of your Downstr
 # Input Parameters
 | Name | Description | Type | Required? |
 | --- | --- | --- | --- |
+| NAMESPACE | Name to be used to differentiate a down | String | Yes |
 CONFIG_REPO_HOST | Username and host to be used with `git clone` command. i.e.: `git@git.myhost.com:` | String | Yes |
 | MIN_VERSION | If the build should produce a new MIN VERSION | Boolean | No |
 | CLR_PUBLIC_DL_URL | Alternative mirror to use instead of `download.clearlinux.org` | String | No |
