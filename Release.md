@@ -2,6 +2,20 @@
 
 The `Release` pipeline is responsible for creating a new version of your Downstream. Its scope goes from fetching the content up to deploying the final output on the machine hosting your front-facing web server. It is divided in several stages.
 
+# Input Parameters
+| Name | Description | Type | Required? |
+| --- | --- | --- | --- |
+CONFIG_REPO_HOST | Username and host to be used with `git clone` command. i.e.: `git@git.myhost.com:` | String | Yes |
+| MIN_VERSION | If the build should produce a new MIN VERSION | Boolean | No |
+| CLR_PUBLIC_DL_URL | Alternative mirror to use instead of `download.clearlinux.org` | String | No |
+| CLR_LATEST | A Clear Linux version to be used instead of the lastest | String | No |
+
+# Output
+
+On **Success**, a new release should be successfully found on the PUBLISHING_HOST (defined by the workflow config)
+
+On **Failure**, see log for details
+
 # Stages
 
 ## Prologue
@@ -30,16 +44,4 @@ This stage is responsible for finalization tasks (that range from meta data crea
 
 On `clr-distro-factory`, there is no 'default' QA implementation (due to reasons discussed [here](https://github.com/clearlinux/clr-distro-factory/wiki#customized-pipelines)), so this stage follows 'Stage' and its only job is to rsync the newly staged release to the appropriated folder on the machine that will serve the Downstream to clients.
 
-# Input Parameters
-| Name | Description | Type | Required? |
-| --- | --- | --- | --- |
-CONFIG_REPO_HOST | Username and host to be used with `git clone` command. i.e.: `git@git.myhost.com:` | String | Yes |
-| MIN_VERSION | If the build should produce a new MIN VERSION | Boolean | No |
-| CLR_PUBLIC_DL_URL | Alternative mirror to use instead of `download.clearlinux.org` | String | No |
-| CLR_LATEST | A Clear Linux version to be used instead of the lastest | String | No |
 
-# Output
-
-On **Success**, a new release should be successfully found on the PUBLISHING_HOST (defined by the workflow config)
-
-On **Failure**, see log for details
