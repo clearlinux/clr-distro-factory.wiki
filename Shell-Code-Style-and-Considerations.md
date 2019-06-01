@@ -206,8 +206,8 @@ var="$(command "$(command1)")"
 var="`command \`command1\``"
 ```
 ## Single versus Double Brackets in bash
-Important: The '\[\[ \]\]' form is generally safer than [ ] and should be used in all new code.
-This is because '\[\[ \]\]' is a bash syntax construct, whereas [ ] is a program which happens to be implemented as an internal -- as such, cleaner syntax is possible with the former. For a simple illustration, consider:
+Important: The `[[ ]]` form is generally safer than [ ] and should be used in all new code.
+This is because `[[ ]]` is a bash syntax construct, whereas [ ] is a program which happens to be implemented as an internal -- as such, cleaner syntax is possible with the former. For a simple illustration, consider:
 
 ```bash
 bash$ [ -n $foo ] && [ -z $foo ] && echo "huh?"
