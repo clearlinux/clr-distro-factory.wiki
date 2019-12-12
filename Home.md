@@ -26,7 +26,7 @@ The canonical way to use `clr-distro-factory` is to create a Jenkins Pipeline jo
 For specific settings of each Pipeline, refer to their specific documentation.
 
 ### The Pipelines
-* [[Release]] Pipeline
+* [[Build]] Pipeline
 * [[Watcher]] Pipeline
 * [[Koji]] Pipeline
 
