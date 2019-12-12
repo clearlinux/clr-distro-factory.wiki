@@ -1,8 +1,8 @@
 # Clear Linux\* Distro Factory
 
-The `clr-distro-factory` project provides a `Release Workflow` implementation. The `Release Workflow` is the last phase in architecting the life-cycle of a Clear Linux* OS derivative.
+The `clr-distro-factory` project provides a `Build Workflow` implementation. The `Build Workflow` is the last phase in architecting the life-cycle of a Clear Linux* OS derivative.
 
-The `Release Workflow` is intended to be driven by any CI/CD solution, Jenkins or otherwise.  We prefer to keep reliance on Jenkins at minimum. Alternatively, you can even run it manually from a bash terminal.
+The `Build Workflow` is intended to be driven by any CI/CD solution, Jenkins or otherwise.  We prefer to keep reliance on Jenkins at minimum. Alternatively, you can even run it manually from a bash terminal.
 
 ## Prerequisite
 
