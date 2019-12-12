@@ -1,11 +1,11 @@
 # Overview
 
-The `Release` pipeline is responsible for creating a new version of your Downstream. Its scope goes from fetching the content up to deploying the final output on the machine hosting your front-facing web server. It is divided in several stages.
+The `Build` pipeline is responsible for creating a new version of your distrobution. Its scope goes from fetching the content up to deploying the final output on the machine hosting your front-facing web server. It is divided in several stages.
 
 # Input Parameters
 | Name | Description | Type | Required? |
 | --- | --- | --- | --- |
-| NAMESPACE | Name to be used to differentiate downstreams in the builder machine, avoiding overrides. | String | Yes |
+| NAMESPACE | Name to be used to differentiate different distribution in the builder machine, avoiding overrides. | String | Yes |
 CONFIG_REPO_HOST | Username and host to be used with `git clone` command. i.e.: `git@git.myhost.com:` | String | Yes |
 | MIN_VERSION | If the build should produce a new MIN VERSION | Boolean | No |
 | CLR_PUBLIC_DL_URL | Alternative mirror to use instead of `download.clearlinux.org` | String | No |
@@ -19,13 +19,13 @@ On **Failure**, see log for details
 
 # Stages
 
-## Prologue
+## Initialize Environment
 
 This is a setup stage, which is responsible for making sure that the build environment is in good shape and calculating the version number to be used with the build and checking the availability of the required tools and servers.
 
 ## Setup Content (Content)
 
-This stage is responsible to fetch the content that should be part of the next release. It is composed by multiple steps, being each one a 'Content provider'. A content provider is just a script that fetches rpms from a given source and put in the predefined place. Once all content providers have fetched their content, a final step wraps everything in a single local repo that will be consumed by mixer on the next step. It also creates a package list to be publish as meta data of the release.
+This stage is responsible to fetch the content that should be part of the next release. It is composed by multiple steps, being each one a 'Content provider'. A content provider is just a script that fetches from a given source and bundles from a given repo and puts them in their predefined places. Once all content providers have fetched their content, a final step wraps rpms into a single local repo that will be consumed by mixer on the next step. It also creates a package list to be published as metadata of the release.
 
 Currently, `clr-distro-factory` offers only an implementation for Koji, but to add different content providers should be a straight forward task.
 
